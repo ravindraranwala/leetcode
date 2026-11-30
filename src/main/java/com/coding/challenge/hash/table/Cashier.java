@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 class Cashier {
-	private static final int HUNDRED_PERCENT = 100;
+	private static final int HUNDRED = 100;
 	private final int n;
 	private final int discount;
 	private final Map<Integer, Integer> productPrice = new HashMap<>();
@@ -65,7 +65,7 @@ class Cashier {
 			sum = sum + productPrice.get(product[i]) * amount[i];
 
 		if (cnt % n == 0)
-			return sum * 1.0 * (HUNDRED_PERCENT - discount) / HUNDRED_PERCENT;
+			return sum * 1.0 * (HUNDRED - discount) / HUNDRED;
 
 		return sum;
 	}
