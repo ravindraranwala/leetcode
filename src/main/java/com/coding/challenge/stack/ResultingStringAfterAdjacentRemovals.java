@@ -4,8 +4,8 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 class ResultingStringAfterAdjacentRemovals {
-	private static String ALPHABET = "abcdefghijklmnopqrstuvwxyz";
-	private static char FIRST_LETTER = 'a';
+	private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyz";
+	private static final char FIRST_LETTER = 'a';
 
 	ResultingStringAfterAdjacentRemovals() {
 		throw new AssertionError();
