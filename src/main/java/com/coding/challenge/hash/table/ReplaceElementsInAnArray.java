@@ -23,10 +23,9 @@ class ReplaceElementsInAnArray {
 
 	static int[] arrayChange(int[] nums, int[][] operations) {
 		final int m = nums.length;
-		final int[] arr = new int[m];
 		final Map<Integer, Integer> eltToIdx = new HashMap<>();
 		// init.
-		System.arraycopy(nums, 0, arr, 0, m);
+		final int[] arr = nums.clone();
 		for (int i = 0; i < m; i++)
 			eltToIdx.put(nums[i], i);
 
