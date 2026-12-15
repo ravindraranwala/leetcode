@@ -33,7 +33,7 @@ class FindAllGroupsOfFarmland {
 		for (int i = 0; i < m; i++)
 			for (int j = 0; j < n; j++)
 				if (!d[i][j] && land[i][j] == FARM_LAND)
-					ans.add(findFarmland(i, j, d, land));
+					ans.add(bfs(i, j, d, land));
 		
 		// constructing the solution.
 		final int[][] sln = new int[ans.size()][4];
@@ -44,7 +44,7 @@ class FindAllGroupsOfFarmland {
 		return sln;
 	}
 
-	private static int[] findFarmland(int firstRow, int firstCol, boolean[][] d, int[][] land) {
+	private static int[] bfs(int firstRow, int firstCol, boolean[][] d, int[][] land) {
 		final Deque<Vertex> q = new ArrayDeque<>();
 		final int m = land.length;
 		final int n = land[0].length;
