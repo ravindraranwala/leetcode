@@ -44,18 +44,18 @@ class FindAllGroupsOfFarmland {
 		return sln;
 	}
 
-	private static int[] bfs(int firstRow, int firstCol, boolean[][] d, int[][] land) {
+	private static int[] bfs(int topLeftRow, int topLeftCol, boolean[][] d, int[][] land) {
 		final Deque<Vertex> q = new ArrayDeque<>();
 		final int m = land.length;
 		final int n = land[0].length;
-		int lastRow = -1;
-		int lastCol = -1;
-		q.add(new Vertex(firstRow, firstCol));
-		d[firstRow][firstCol] = true;
+		int bottomRightRow = -1;
+		int bottomRightCol = -1;
+		q.add(new Vertex(topLeftRow, topLeftCol));
+		d[topLeftRow][topLeftCol] = true;
 		while (!q.isEmpty()) {
 			final Vertex u = q.poll();
-			lastRow = u.row;
-			lastCol = u.column;
+			bottomRightRow = u.row;
+			bottomRightCol = u.column;
 			for (int[] move : MOVES) {
 				final int row = u.row + move[0];
 				final int col = u.column + move[1];
@@ -65,7 +65,7 @@ class FindAllGroupsOfFarmland {
 				}
 			}
 		}
-		return new int[] { firstRow, firstCol, lastRow, lastCol };
+		return new int[] { topLeftRow, topLeftCol, bottomRightRow, bottomRightCol };
 	}
 
 	static class Vertex {
