@@ -25,7 +25,7 @@ class CheckIfStringIsPrefixOfArray {
 			ans = ans && s.charAt(i) == words[w].charAt(l);
 			i = i + 1;
 			l = l + 1;
-			if (l >= words[w].length()) {
+			if (l == words[w].length()) {
 				w = w + 1;
 				l = 0;
 			}
