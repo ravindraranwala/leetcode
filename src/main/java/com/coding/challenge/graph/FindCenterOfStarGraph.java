@@ -14,11 +14,9 @@ class FindCenterOfStarGraph {
 	}
 
 	static int findCenter(int[][] edges) {
-		final int u = edges[0][0];
-		final int v = edges[0][1];
+		if (edges[0][0] == edges[1][0] || edges[0][0] == edges[1][1])
+			return edges[0][0];
 
-		if (u == edges[1][0] || u == edges[1][1])
-			return u;
-		return v;
+		return edges[0][1];
 	}
 }
